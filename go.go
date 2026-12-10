@@ -33,6 +33,7 @@ type CompileOpts struct {
 	Rebuild     bool
 	GoCmd       string
 	Race        bool
+	Trimpath    bool
 }
 
 // GoCrossCompile
@@ -114,6 +115,9 @@ func GoCrossCompile(opts *CompileOpts) error {
 	}
 	if opts.Race {
 		args = append(args, "-race")
+	}
+	if opts.Trimpath {
+		args = append(args, "-trimpath")
 	}
 	args = append(args,
 		"-gcflags", opts.Gcflags,

@@ -28,6 +28,7 @@ func realMain() int {
 	var verbose bool
 	var flagGcflags, flagAsmflags string
 	var flagCgo, flagRebuild, flagListOSArch, flagRaceFlag bool
+	var flagTrimpath bool
 	var flagGoCmd string
 	var modMode string
 	flags := flag.NewFlagSet("gox", flag.ExitOnError)
@@ -45,6 +46,7 @@ func realMain() int {
 	flags.BoolVar(&flagRebuild, "rebuild", false, "")
 	flags.BoolVar(&flagListOSArch, "osarch-list", false, "")
 	flags.BoolVar(&flagRaceFlag, "race", false, "")
+	flags.BoolVar(&flagTrimpath, "trimpath", false, "remove file system paths from the resulting executable")
 	flags.StringVar(&flagGcflags, "gcflags", "", "")
 	flags.StringVar(&flagAsmflags, "asmflags", "", "")
 	flags.StringVar(&flagGoCmd, "gocmd", "go", "")
@@ -164,6 +166,7 @@ func realMain() int {
 					Rebuild:     flagRebuild,
 					GoCmd:       flagGoCmd,
 					Race:        flagRaceFlag,
+					Trimpath:    flagTrimpath,
 				}
 
 				// Determine if we have specific CFLAGS or LDFLAGS for this
@@ -224,6 +227,7 @@ Options:
   -race               Build with the go race detector enabled, requires CGO
   -gocmd="go"         Build command, defaults to Go
   -rebuild            Force rebuilding of package that were up to date
+  -trimpath           Remove file system paths from the resulting executable
   -verbose            Verbose mode
 
 Output path template:

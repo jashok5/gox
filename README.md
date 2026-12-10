@@ -75,6 +75,13 @@ $ gox -osarch="linux/amd64"
 
 And more! Just run `gox -h` for help and additional information.
 
+To remove local file system paths from the resulting executables, pass
+`-trimpath` (requires Go 1.13 or later):
+
+```
+$ gox -trimpath -osarch="linux/amd64"
+```
+
 ## Versus Other Cross-Compile Tools
 
 A big thanks to these other options for existing. They each paved the
